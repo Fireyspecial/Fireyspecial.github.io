@@ -70,6 +70,7 @@ th{background:var(--panel2);color:var(--amber)}
 .sprites div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;width:112px;text-align:center;font-size:.82rem;color:var(--muted)}
 .sprites img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px}
 .result{background:var(--panel);border-left:4px solid var(--amber);padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0}
+.more{margin:28px 0 0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted)}
 .note{color:var(--muted);font-size:.88rem}
 footer{padding:48px 0;color:var(--muted)}
 @media(max-width:760px){.grid,.cols{grid-template-columns:1fr}.hero h1{font-size:2.4rem}nav a{margin-left:12px}}
@@ -111,8 +112,9 @@ footer{padding:48px 0;color:var(--muted)}
     <a class="card" href="#data-runners"><img src="assets/card-dr.jpg" alt="Data Runners main menu"><div class="b"><span class="k">Android game · Java · Team</span><h3 class="t">Data Runners</h3><p>A virus-themed endless runner with two levels, achievements, stats, haptics and tilt controls.</p></div></a>
     <a class="card" href="#sword-combat"><img src="assets/card-sword.jpg" alt="Sword combat gameplay frame"><div class="b"><span class="k">3D game · Unity C#</span><h3 class="t">Third-Person Sword Combat</h3><p>Combos, blocking, parrying, rolling and target lock, built around animation events.</p></div></a>
     <a class="card" href="#game-ai"><img src="assets/ai-a1-battle.png" alt="Game AI team battle screenshot"><div class="b"><span class="k">Game AI · C++ · OpenGL</span><h3 class="t">Team Deathmatch AI</h3><p>Six unit classes driven by finite state machines and a message system, fighting on a life budget.</p></div></a>
-    <a class="card" href="#multiplayer"><img src="assets/card-mp.jpg" alt="Map voting screen from the multiplayer game"><div class="b"><span class="k">Multiplayer game · Unity C#</span><h3 class="t">Multiplayer Arena Game</h3><p>A solo-built arena shooter with lobbies, map voting, server-checked shooting and a parkour event every third round.</p></div></a>
+    <a class="card" href="#multiplayer"><img src="assets/card-mp.jpg" alt="Pickups scattered around the multiplayer arena"><div class="b"><span class="k">Multiplayer game · Unity C#</span><h3 class="t">Multiplayer Arena Game</h3><p>A solo-built arena shooter with lobbies, map voting, server-checked shooting and a parkour event every third round.</p></div></a>
   </div>
+  <p class="more"><b>More work:</b> <a href="webdevA2/">Horses, a web development assignment</a></p>
 </div></section>
 
 <!-- ============ DATA RUNNERS ============ -->
@@ -294,10 +296,10 @@ any state   <span class="k2">-&gt;</span> Death Sentence when TeamLives &lt;= 0<
   <div class="meta"><span><b>Engine:</b> Unity 6</span><span><b>Language:</b> C#</span><span><b>Networking:</b> Netcode for GameObjects, Unity Lobby</span><span><b>Base:</b> John Lemon framework</span><span><b>Course:</b> Multiplayer Programming (Assignment 2)</span></div>
   <p>A multiplayer arena shooter for several players, built on the John Lemon framework. Players create or join a lobby, ready up, vote on a map and fight until one player is left standing. Every third round is a special parkour event with no guns. I built it on my own, using Unity's Netcode for GameObjects and the Unity Lobby service.</p>
 
-  <div class="vids"><div style="max-width:640px"><div class="vid" data-yt="vJ7XcYB8PaI" style="background-image:url(assets/card-mp.jpg)"><button aria-label="Play gameplay video">&#9654;</button></div><div class="vidcap">Gameplay video</div></div></div>
+  <div class="vids"><div style="max-width:640px"><div class="vid" data-yt="vJ7XcYB8PaI" style="background-image:url(assets/mp-vote.jpg)"><button aria-label="Play gameplay video">&#9654;</button></div><div class="vidcap">Gameplay video</div></div></div>
 
   <div class="shots">
-    <figure><img src="assets/card-mp.jpg" alt="Map voting screen with three map choices"><figcaption>Voting phase: players pick one of three maps.</figcaption></figure>
+    <figure><img src="assets/mp-vote.jpg" alt="Map voting screen with three map choices"><figcaption>Voting phase: players pick one of three maps.</figcaption></figure>
   </div>
 
   <div class="cols">
