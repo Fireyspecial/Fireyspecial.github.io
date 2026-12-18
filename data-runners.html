@@ -49,11 +49,20 @@
   </div>
 
   <h3>Code in focus</h3>
-  <p class="note">The class names below come from the project. The managers follow a single-instance pattern, so any scene can reach them.</p>
-  <pre><span class="c">// H_AudioManager, H_StatsManager and H_AchievementsManager each own one job.</span>
-<span class="k2">H_AudioManager</span>.GetInstance().PlaySfx(...);   <span class="c">// sound for a hit or pick-up</span>
-<span class="k2">H_StatsManager</span>.GetInstance().AddStat(...);   <span class="c">// feeds the stats page</span>
-<span class="k2">H_AchievementsManager</span>.GetInstance().Check();  <span class="c">// unlocks achievements</span></pre>
+  <p class="note">Each manager is a single shared instance, so any scene can use it. This is from my achievements manager.</p>
+  <pre><span class="c">// Mark an achievement done once, unlock its cosmetic reward, then save.</span>
+<span class="k2">public void</span> completeAchievement(Context context, String achievementId) {
+    <span class="k2">if</span> (achievementDefinitions.containsKey(achievementId)
+            &amp;&amp; !achievementStatus.getOrDefault(achievementId, <span class="k2">false</span>)) {
+        achievementStatus.put(achievementId, <span class="k2">true</span>);
+
+        <span class="k2">if</span> (achievementCosmetics.containsKey(achievementId)) {
+            J_Cosmetic.unlockCosmetic(achievementCosmetics.get(achievementId));
+            J_Cosmetic.saveCosmetics(context);
+        }
+        saveAchievements(context);
+    }
+}</pre>
 
   <div class="result"><b>Results.</b> We shipped a complete game with two levels, a hard mode, a leaderboard, cosmetic trails and accessories, a pause screen, an interactive tutorial and save and load. I learned to work inside a shared codebase and to keep my systems small enough for teammates to use without asking me.</div>
 </div></article>
