@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Deathmatch AI | Sim Han Yu</title>
+<meta name="description" content="Project write-up: Team Deathmatch AI, by Sim Han Yu.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Sim Han Yu <span>/ Portfolio</span></a></b>
+  <div><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+
+<article class="case" id="game-ai"><div class="wrap"><a class="back" href="index.html#projects">&larr; All projects</a>
+  <span class="tag">Project 3</span>
+  <h2 style="margin-top:12px">Team Deathmatch AI</h2>
+  <div class="meta"><span><b>Language:</b> C++</span><span><b>Graphics:</b> OpenGL (GLEW, GLFW)</span><span><b>Course:</b> Game AI Programming (Assignment 1)</span></div>
+  <p>Two teams fight on a grid. Every unit is controlled by a finite state machine, and units talk to each other through a message system. A team has a pool of lives: each respawn costs one, and when a team runs out it enters a sudden deathmatch. The challenge was to make the six classes feel different and keep any one class from winning on its own.</p>
+
+  <div class="shots">
+    <figure><img src="assets/ai-a1-battle.png" alt="Two teams fighting, with state and health labels above each unit"><figcaption>A battle in progress. Each unit shows its health, ammo and current state.</figcaption></figure>
+    <figure><img src="assets/ai-a1-win.png" alt="Team 2 wins screen"><figcaption>End of a match with the stats panel.</figcaption></figure>
+  </div>
+
+  <h3>The six classes</h3>
+  <div class="sprites">
+    <div><img src="assets/cls-Supplier.png" alt="Supplier">Supplier</div>
+    <div><img src="assets/cls-Sniper.png" alt="Recon">Recon</div>
+    <div><img src="assets/cls-Medic.png" alt="Medic">Medic</div>
+    <div><img src="assets/cls-Demo.png" alt="Demolitionist">Demolitionist</div>
+    <div><img src="assets/cls-Stabber.png" alt="Stabber">Stabber</div>
+    <div><img src="assets/cls-Juggernaut.png" alt="Juggernaut">Juggernaut</div>
+  </div>
+  <table>
+    <tr><th>Class</th><th>Health</th><th>Role</th></tr>
+    <tr><td>Supplier</td><td>100</td><td>Rifle fighter who drops ammo boxes, including an incendiary type, for allies.</td></tr>
+    <tr><td>Recon</td><td>90</td><td>Long-range sniper (20 damage) with heat-sensing goggles who stays hidden.</td></tr>
+    <tr><td>Medic</td><td>100</td><td>Heals allies at 10 HP per second with a medkit and fights with a machete.</td></tr>
+    <tr><td>Demolitionist</td><td>120</td><td>Shotgun (35 damage) and a shield that blocks half the damage. Bold but fragile.</td></tr>
+    <tr><td>Stabber</td><td>50</td><td>Cheap fodder with its own life pool and a pistol.</td></tr>
+    <tr><td>Juggernaut</td><td>500</td><td>Special unit with an M60. It appears when a team falls 10 lives behind, and its rally flag boosts allies' damage by 5 for 20 seconds.</td></tr>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h3>My involvement</h3>
+      <ul>
+        <li>Designed all six classes and the counter matrix that says which class is strong or weak against which.</li>
+        <li>Wrote the state machines in C++ with internal and external triggers.</li>
+        <li>Built the lives, respawn, deathmatch and Juggernaut rules.</li>
+        <li>Wrote the documentation, including a flow diagram for every class.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Work process</h3>
+      <ul>
+        <li>Started on paper: each class got a state table before any code.</li>
+        <li>Shared states, such as Idle, Patrolling, Attacking, Chasing, Reloading and Retreating, were written once and reused.</li>
+        <li>Class-only states, such as Healing, Aiming and Rallying, were added on top.</li>
+        <li>I ran matches on fast-forward (autoplay and speed keys) to find which class was too strong, then tuned numbers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Example: how a state changes</h3>
+  <pre><span class="c">// Internal triggers use timers and health; external ones use what the unit sees.</span>
+Idle        <span class="k2">-&gt;</span> Patrolling   when IdleTimer &gt; 2s
+Patrolling  <span class="k2">-&gt;</span> Idle          when PatrolTime &gt; 5s
+Attacking   <span class="k2">-&gt;</span> Retreating    when HP &lt;= 15
+Retreating  <span class="k2">-&gt;</span> Patrolling    when HP &gt; 80
+any state   <span class="k2">-&gt;</span> Death Sentence when TeamLives &lt;= 0</pre>
+
+  <div class="result"><b>Results.</b> The simulation plays out full matches with no input. Every class has a clear job, the Juggernaut and deathmatch rules stop a match from stalling, and the on-screen state labels make each unit's decision easy to read. I learned to separate state logic from messaging, which made new classes quick to add.</div>
+</div></article>
+<div class="wrap"><div class="pager">
+  <a class="prev" href="sword-combat.html"><small>&larr; Previous project</small>Third-Person Sword Combat</a>
+  <a class="next" href="multiplayer.html"><small>Next project &rarr;</small>Multiplayer Arena Game</a>
+</div></div>
+
+<footer><div class="wrap">&copy; 2026 Sim Han Yu. <a href="index.html">Back to portfolio home</a>.</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

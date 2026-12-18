@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-Person Sword Combat | Sim Han Yu</title>
+<meta name="description" content="Project write-up: Third-Person Sword Combat, by Sim Han Yu.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Sim Han Yu <span>/ Portfolio</span></a></b>
+  <div><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+
+<article class="case" id="sword-combat"><div class="wrap"><a class="back" href="index.html#projects">&larr; All projects</a>
+  <span class="tag">Project 2</span>
+  <h2 style="margin-top:12px">Third-Person Sword Combat</h2>
+  <div class="meta"><span><b>Engine:</b> Unity</span><span><b>Language:</b> C#</span><span><b>Course:</b> 3D Game Engines</span></div>
+  <p>A third-person action prototype where the player fights enemies with a sword. The goal was to make combat feel responsive: a combo chain, blocking and parrying, rolling out of danger, a lock-on camera and hit feedback.</p>
+
+  <div class="vids"><div style="max-width:640px"><div class="vid" data-yt="QcjlZ_-5VLc" style="background-image:url(assets/card-sword.jpg)"><button aria-label="Play gameplay video">&#9654;</button></div><div class="vidcap">Gameplay video</div></div></div>
+
+  <div class="cols">
+    <div>
+      <h3>Controls</h3>
+      <table>
+        <tr><th>Key</th><th>Action</th></tr>
+        <tr><td>W A S D</td><td>Move</td></tr>
+        <tr><td>Left Shift</td><td>Sprint</td></tr>
+        <tr><td>Mouse 1</td><td>Attack and combo</td></tr>
+        <tr><td>Mouse 2 or F</td><td>Block</td></tr>
+        <tr><td>Q (with A or D)</td><td>Roll left or right</td></tr>
+        <tr><td>Tab</td><td>Lock camera to a target</td></tr>
+        <tr><td>1</td><td>Draw or sheathe sword</td></tr>
+        <tr><td>C / P</td><td>Crouch / emote</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>How it is built</h3>
+      <ul>
+        <li><b>PlayerControllerTy</b> handles movement, combat, animation and health.</li>
+        <li><b>AttackHandler</b> deals with hits between player and enemy and shows damage numbers.</li>
+        <li><b>SwordHandler</b> manages drawing and sheathing the sword, including the IK weight.</li>
+        <li><b>Cinemachine</b> gives three cameras: free look, lock-on and a quick-time-event camera.</li>
+        <li><b>SoundManager</b> is a singleton that plays music and effects.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Code in focus</h3>
+  <div class="cols">
+    <div><pre><span class="c">// Hit check: overlap shape on the Player layer.</span>
+<span class="c">// The attack collider is switched off after a hit,</span>
+<span class="c">// so one swing cannot hit twice.</span>
+<span class="k2">void</span> CheckHit() {
+    var hits = Physics.OverlapSphere(
+        attackPoint.position, radius, playerMask);
+    <span class="k2">if</span> (hits.Length &gt; 0) {
+        hits[0].GetComponent&lt;PlayerControllerTy&gt;()
+            .PlayerHit(gameObject);
+        attackCollider.enabled = <span class="k2">false</span>;
+    }
+}</pre></div>
+    <div><pre><span class="c">// Blocking and parrying decide the outcome.</span>
+<span class="k2">public void</span> PlayerHit(GameObject hitter) {
+    <span class="k2">if</span> (_isParrying || _isBlocking) { <span class="c">/* react */</span> <span class="k2">return</span>; }
+    animator.SetTrigger(<span class="g">"PlayerHit"</span>);
+    SoundManager.Instance.PlaySfx(hitClip);
+    ResetCombo();
+    CurrentHP -= 1;
+}</pre></div>
+  </div>
+  <p>The combat uses the <b>observer pattern</b> in two ways. An enemy's hit check notifies the player's damage method. The animator also raises animation events, such as <code>BlockBreak()</code>, which reset the block and stun state at the right frame.</p>
+
+  <div class="result"><b>Results.</b> The finished build has a full combo and defence loop, a lock-on camera and sound for every action. Using animation events instead of timers fixed the problem where attacks hit before or after the visible swing.</div>
+</div></article>
+<div class="wrap"><div class="pager">
+  <a class="prev" href="data-runners.html"><small>&larr; Previous project</small>Data Runners</a>
+  <a class="next" href="game-ai.html"><small>Next project &rarr;</small>Team Deathmatch AI</a>
+</div></div>
+
+<footer><div class="wrap">&copy; 2026 Sim Han Yu. <a href="index.html">Back to portfolio home</a>.</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

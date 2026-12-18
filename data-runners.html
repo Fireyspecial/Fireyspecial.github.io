@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Runners | Sim Han Yu</title>
+<meta name="description" content="Project write-up: Data Runners, by Sim Han Yu.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Sim Han Yu <span>/ Portfolio</span></a></b>
+  <div><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+
+<article class="case" id="data-runners"><div class="wrap"><a class="back" href="index.html#projects">&larr; All projects</a>
+  <span class="tag">Project 1</span>
+  <h2 style="margin-top:12px">Data Runners</h2>
+  <div class="meta"><span><b>Platform:</b> Android</span><span><b>Language:</b> Java</span><span><b>Type:</b> Team project</span><span><b>Course:</b> Mobile Game Development</span></div>
+  <p>Data Runners is a mobile game set inside a computer. The player runs through levels full of viruses, adware pop-ups and spikes, collecting data and clearing as much as possible. It has two levels, a hard mode, a leaderboard, cosmetics, achievements and a stats page.</p>
+
+  <div class="vids">
+    <div style="max-width:640px"><div class="vid" data-yt="_hdMeGG64v4" style="background-image:url(assets/card-dr.jpg)"><button aria-label="Play gameplay video">&#9654;</button></div><div class="vidcap">Gameplay video</div></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>My involvement</h3>
+      <p>I worked in a team and took ownership of the systems that make the game feel finished. My part:</p>
+      <ul>
+        <li><b>Audio manager</b> and all audio for both levels.</li>
+        <li><b>Stats manager</b> and the <b>stats page</b>, which track how the player performs.</li>
+        <li><b>Achievements manager</b> and the <b>achievements page</b>.</li>
+        <li><b>Virus entity</b> and the <b>Level 1 hard mode</b>.</li>
+        <li><b>Haptic feedback</b> and <b>accelerometer</b> controls for both levels.</li>
+        <li><b>Alert dialogs</b> for Level 1, Level 2 and the clear-cache screen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Work process</h3>
+      <ul>
+        <li>We split the game into a shared engine layer and per-feature classes, so each of us could work on separate files.</li>
+        <li>I kept a task list and used Git branches with pull requests from teammates to merge work.</li>
+        <li>Each system, such as audio, stats and achievements, got its own manager class so the scenes could call it with one line.</li>
+        <li>We playtested on a phone after each merge and fixed what felt wrong, such as tilt sensitivity and vibration length.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Code in focus</h3>
+  <p class="note">The class names below come from the project. The managers follow a single-instance pattern, so any scene can reach them.</p>
+  <pre><span class="c">// H_AudioManager, H_StatsManager and H_AchievementsManager each own one job.</span>
+<span class="k2">H_AudioManager</span>.GetInstance().PlaySfx(...);   <span class="c">// sound for a hit or pick-up</span>
+<span class="k2">H_StatsManager</span>.GetInstance().AddStat(...);   <span class="c">// feeds the stats page</span>
+<span class="k2">H_AchievementsManager</span>.GetInstance().Check();  <span class="c">// unlocks achievements</span></pre>
+
+  <div class="result"><b>Results.</b> We shipped a complete game with two levels, a hard mode, a leaderboard, cosmetic trails and accessories, a pause screen, an interactive tutorial and save and load. I learned to work inside a shared codebase and to keep my systems small enough for teammates to use without asking me.</div>
+</div></article>
+<div class="wrap"><div class="pager">
+  <a class="next" href="sword-combat.html"><small>Next project &rarr;</small>Third-Person Sword Combat</a>
+</div></div>
+
+<footer><div class="wrap">&copy; 2026 Sim Han Yu. <a href="index.html">Back to portfolio home</a>.</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

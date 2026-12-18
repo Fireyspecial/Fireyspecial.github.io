@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer Arena Game | Sim Han Yu</title>
+<meta name="description" content="Project write-up: Multiplayer Arena Game, by Sim Han Yu.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b><a href="index.html" style="color:inherit;text-decoration:none">Sim Han Yu <span>/ Portfolio</span></a></b>
+  <div><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+
+<article class="case" id="multiplayer"><div class="wrap"><a class="back" href="index.html#projects">&larr; All projects</a>
+  <span class="tag">Project 4</span>
+  <h2 style="margin-top:12px">Multiplayer Arena Game</h2>
+  <div class="meta"><span><b>Engine:</b> Unity 6</span><span><b>Language:</b> C#</span><span><b>Networking:</b> Netcode for GameObjects, Unity Lobby</span><span><b>Base:</b> John Lemon framework</span><span><b>Course:</b> Multiplayer Programming (Assignment 2)</span></div>
+  <p>A multiplayer arena shooter for several players, built on the John Lemon framework. Players create or join a lobby, ready up, vote on a map and fight until one player is left standing. Every third round is a special parkour event with no guns. I built it on my own, using Unity's Netcode for GameObjects and the Unity Lobby service.</p>
+
+  <div class="vids"><div style="max-width:640px"><div class="vid" data-yt="vJ7XcYB8PaI" style="background-image:url(assets/mp-vote.jpg)"><button aria-label="Play gameplay video">&#9654;</button></div><div class="vidcap">Gameplay video</div></div></div>
+
+  <div class="shots">
+    <figure><img src="assets/mp-vote.jpg" alt="Map voting screen with three map choices"><figcaption>Voting phase: players pick one of three maps.</figcaption></figure>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Features</h3>
+      <ul>
+        <li>Lobby list with create, join and a host-only start button, using the Unity Lobby service.</li>
+        <li>First-person movement with sprint and jump, and a hitscan gun with a magazine and reserve ammo.</li>
+        <li>Ammo pickups that spawn around the map.</li>
+        <li>Map voting: 30 seconds, three maps, ties broken at random.</li>
+        <li>Last player standing wins, and the results screen ranks everyone by elimination order.</li>
+        <li>Text chat, a kill feed and floating damage numbers.</li>
+        <li>Every third round is a parkour event with lava, spinning traps and checkpoints.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>My involvement</h3>
+      <p>This was a solo project. I wrote all of the gameplay and networking code on top of the John Lemon scene:</p>
+      <ul>
+        <li>Lobby creation, joining and the host heartbeat.</li>
+        <li>The round loop: voting, match start, winner check, ready check and reset.</li>
+        <li>Server-checked shooting, health and ammo.</li>
+        <li>Map voting, event rounds and the parkour traps.</li>
+        <li>Chat, kill feed and the results screen.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Code in focus</h3>
+  <div class="cols">
+    <div><pre><span class="c">// The client only asks to shoot.</span>
+<span class="c">// The server checks ammo, casts the ray</span>
+<span class="c">// and applies the damage.</span>
+[ServerRpc]
+<span class="k2">public void</span> ShootServerRpc(Vector3 origin, Vector3 dir) {
+    <span class="k2">if</span> (Ammo.Value &lt;= 0) <span class="k2">return</span>;
+    Ammo.Value--;
+    <span class="k2">if</span> (Physics.Raycast(<span class="k2">new</span> Ray(origin, dir), <span class="k2">out var</span> hit, range)) {
+        var target = hit.collider
+            .GetComponentInParent&lt;GamePlayerController&gt;();
+        <span class="k2">if</span> (target != <span class="k2">null</span> &amp;&amp; target.IsAlive.Value)
+            target.TakeDamage(damage, OwnerClientId);
+    }
+}</pre></div>
+    <div><pre><span class="c">// Every third round is an event round.</span>
+currentRound.Value++;
+<span class="k2">if</span> (currentRound.Value % roundsUntilEvent == 0)
+    StartCoroutine(StartEventRound());
+<span class="k2">else</span>
+    StartNormalRound();   <span class="c">// map voting</span></pre></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Work process</h3>
+      <ul>
+        <li>I started with the lobby, because nothing else can be tested until players can join the same game.</li>
+        <li>Then I added movement and shooting, and moved the important decisions, such as health and ammo, to the server.</li>
+        <li>After that I built the round loop one stage at a time: vote, play, winner, ready check, reset.</li>
+        <li>I tested with several editor windows open at once, using ParrelSync, and fixed what only broke with more than one player.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Challenges</h3>
+      <ul>
+        <li><b>Who is in charge:</b> clients can only request actions. Health and alive state can only be written by the server, so one player cannot cheat or disagree with another.</li>
+        <li><b>Resetting a round:</b> health, ammo, ready flags and the map all had to reset together on every machine.</li>
+        <li><b>Respawning after traps:</b> a player killed by lava has to be moved back to a checkpoint and have their ragdoll reset for everyone.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="result"><b>Results.</b> The game runs a full loop for several players: lobby, vote, fight, results, ready check and back again, with a parkour event every third round. I learned to design a networked game around what the server owns, and to test it with many players on one computer.</div>
+</div></article>
+<div class="wrap"><div class="pager">
+  <a class="prev" href="game-ai.html"><small>&larr; Previous project</small>Team Deathmatch AI</a>
+</div></div>
+
+<footer><div class="wrap">&copy; 2026 Sim Han Yu. <a href="index.html">Back to portfolio home</a>.</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
